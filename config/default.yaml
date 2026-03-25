@@ -1,0 +1,28 @@
+# --- Phase 1: NRRD変換パラメータ ---
+
+# 原画像の判定条件
+# ImageType (0008,0008) の先頭2要素がこの値に一致するシリーズを原画像とする
+original_image_type: ["ORIGINAL", "PRIMARY"]
+
+# マスク二値化の閾値
+# このHU値より大きいボクセルをROI (=1)、以下を背景 (=0) とする
+# Vincentエクスポートでは ROI外を HU < -1000 で埋めるため、-1000が閾値となる
+mask_threshold_hu: -1000
+
+# Zクロップ
+# true: 全マスクのunionでROIが存在するスライス範囲のみ保存
+# false: 全スライスを保存
+crop_to_roi_union: true
+
+# マスク命名
+# SeriesDescriptionから除去するパターン（正規表現）
+mask_name_cleanup_pattern: "\\s*\\[#[0-9a-fA-F]+\\]\\s*\\(Creator:[^)]+\\)"
+
+# SeriesDescriptionが空の場合のフォールバック
+mask_name_fallback: "SE_folder"
+
+# 空間整合性チェックの許容誤差
+spatial_tolerance:
+  spacing: 0.001   # mm
+  origin: 0.1      # mm
+  direction: 0.001 # cosine
